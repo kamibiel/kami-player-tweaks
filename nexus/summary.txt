@@ -1,0 +1,1 @@
+Stamina, walk/sprint/swim speed, downed time, slope, up to 99 equipped mutations and gold card chance, with a Convenience preset. Pure UE4SS Lua, no files replaced. Menu in KamiHub (F6) or config.ini.

@@ -1,0 +1,65 @@
+-- PlayerTweaks: menu shown by KamiHub. Also the list of options and their defaults for the mod itself.
+-- Percent options multiply the game's own value (100 % = unchanged).
+local PCT = "%d %%"
+return {
+    title = { en = "Player Tweaks", pt = "Ajustes do Jogador" },
+    description = { en = "Survival, stamina, movement and mutations.", pt = "Sobrevivência, stamina, movimento e mutações." },
+    order = 10,
+    config = "config.ini",
+    presetKey = "Preset",
+    items = {
+        { key = "Enabled", type = "toggle", default = true,
+          label = { en = "Mod enabled", pt = "Mod ligado" },
+          note = { en = "Off: everything goes back to the game's values.", pt = "Desligado: tudo volta aos valores do jogo." } },
+        { key = "Preset", type = "choice", default = "default",
+          label = { en = "Preset", pt = "Predefinição" },
+          note = { en = "Choose a preset, then fine-tune any value below.", pt = "Escolha uma predefinição e ajuste qualquer valor abaixo." },
+          options = {
+              { v = "default", en = "Game values", pt = "Valores do jogo",
+                set = { DeathDelay = 0, StaminaRegen = 100, ExhaustedDelay = 100, WalkSpeed = 100, SprintSpeed = 100,
+                        SwimSpeed = 100, FlySpeed = 100, ClimbAngle = 0 } },
+              { v = "convenience", en = "Convenience", pt = "Conveniência",
+                set = { DeathDelay = 360, StaminaRegen = 200, ExhaustedDelay = 50, WalkSpeed = 130, SprintSpeed = 125,
+                        SwimSpeed = 120, FlySpeed = 120, ClimbAngle = 70 } },
+              { v = "custom", en = "Custom", pt = "Personalizado" },
+          } },
+
+        { type = "header", label = { en = "Survival", pt = "Sobrevivência" } },
+        { key = "DeathDelay", type = "number", default = 0, min = 30, max = 900, step = 30, zero = true, fmt = "%d s",
+          label = { en = "Time to pick up your backpack", pt = "Tempo para recuperar a mochila" },
+          note = { en = "How long you stay downed before dying (game: 120 s).", pt = "Quanto tempo você fica caído antes de morrer (jogo: 120 s)." } },
+
+        { type = "header", label = { en = "Stamina", pt = "Stamina" } },
+        { key = "StaminaRegen", type = "number", default = 100, min = 25, max = 500, step = 25, fmt = PCT,
+          label = { en = "Stamina regeneration", pt = "Regeneração de stamina" } },
+        { key = "ExhaustedDelay", type = "number", default = 100, min = 0, max = 200, step = 10, fmt = PCT,
+          label = { en = "Wait when exhausted", pt = "Espera ao ficar exausto" },
+          note = { en = "Pause before stamina comes back after running out. 0 % = none.", pt = "Pausa antes da stamina voltar depois de acabar. 0 % = nenhuma." } },
+
+        { type = "header", label = { en = "Movement", pt = "Movimento" } },
+        { key = "WalkSpeed", type = "number", default = 100, min = 50, max = 300, step = 5, fmt = PCT,
+          label = { en = "Walk speed", pt = "Velocidade andando" } },
+        { key = "SprintSpeed", type = "number", default = 100, min = 50, max = 300, step = 5, fmt = PCT,
+          label = { en = "Sprint speed", pt = "Velocidade correndo" } },
+        { key = "SwimSpeed", type = "number", default = 100, min = 50, max = 300, step = 5, fmt = PCT,
+          label = { en = "Swim speed", pt = "Velocidade nadando" } },
+        { key = "FlySpeed", type = "number", default = 100, min = 50, max = 300, step = 5, fmt = PCT,
+          label = { en = "Fall / glide speed", pt = "Velocidade caindo / planando" } },
+        { key = "ClimbAngle", type = "number", default = 0, min = 45, max = 85, step = 5, zero = true, fmt = "%d°",
+          label = { en = "Steepest slope you can walk up", pt = "Rampa mais íngreme que dá para subir" } },
+
+        { type = "header", label = { en = "Mutations", pt = "Mutações" } },
+        { key = "MutationsOn", type = "toggle", default = false,
+          label = { en = "More equipped mutations", pt = "Mais mutações equipadas" } },
+        { key = "MaxMutations", type = "number", default = 99, min = 1, max = 99, step = 1, fmt = "%d",
+          needs = { MutationsOn = true },
+          label = { en = "Mutation slots", pt = "Espaços de mutação" },
+          note = { en = "Never fewer than the slots you already earned.", pt = "Nunca menos que os espaços que você já liberou." } },
+
+        { type = "header", label = { en = "Extras", pt = "Extras" } },
+        { key = "GoldCards", type = "number", default = 0, min = 1, max = 100, step = 1, zero = true, fmt = "%d %%",
+          label = { en = "Gold card chance", pt = "Chance de carta dourada" },
+          note = { en = "Chance that a defeated creature drops its gold card. Game default = the game's own chance.",
+                   pt = "Chance de uma criatura derrotada deixar a carta dourada. Padrão do jogo = a chance original." } },
+    },
+}
